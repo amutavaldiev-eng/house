@@ -6,11 +6,16 @@ from rest_framework import status,generics
 from rest_framework.permissions import IsAuthenticated,IsAdminUser,AllowAny
 from .serializer import *
 from django_filters.rest_framework import DjangoFilterBackend
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
 
 
 class CategoryAPIView(ModelViewSet):
     serializer_class = CategorySerializer
     queryset = Category.objects.all()
+    @method_decorator(cache_page(60 * 15))  
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
     
 
 
